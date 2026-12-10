@@ -8,6 +8,7 @@ import { buildApiConfig, DEFAULT_SCRIPT_URL, DEFAULT_API_URL } from './config/ap
 import defaultStyles from './config/styles';
 import defaultOverrideStyles from './config/overrideStyles';
 import LOCALE_MAP from './config/locales';
+import DEFAULT_CATEGORY_FILTER_CODES from './config/categoryFilterCodes';
 
 const isServer = !globalThis.document;
 
@@ -15,7 +16,7 @@ const BradSearchAutocomplete = ({
     publicKey,
     showTaxes,
     storeCode,
-    categoryFilterCodes = [],
+    categoryFilterCodes = DEFAULT_CATEGORY_FILTER_CODES,
     apiUrl = DEFAULT_API_URL,
     scriptUrl = DEFAULT_SCRIPT_URL,
     searchInputSelector = 'input[name="search_query"]',

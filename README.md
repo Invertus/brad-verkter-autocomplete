@@ -33,7 +33,7 @@ function SearchBar() {
 | `showTaxes` | `boolean` | Yes | - | Whether to display prices with taxes |
 | `storeCode` | `string` | Yes | - | Store code for locale resolution (e.g. `lt_store`) |
 | `apiUrl` | `string` | No | `https://api.bradsearch.com/api/v2/query` | BradSearch API endpoint URL |
-| `categoryFilterCodes` | `string[]` | No | `[]` | Filter codes used for category click navigation |
+| `categoryFilterCodes` | `string[]` | No | `DEFAULT_CATEGORY_FILTER_CODES` | Category facet keys from the autocomplete response. A category click goes to the results page filtered by the matching code |
 | `scriptUrl` | `string` | No | `DEFAULT_SCRIPT_URL` (pinned widget version) | BradSearch autocomplete script URL |
 | `searchInputSelector` | `string` | No | `input[name="search_query"]` | CSS selector for the search input |
 | `redirectUrl` | `string` | No | `/search.html?query=bradsearch-placeholder` | Search results page URL template |
@@ -47,6 +47,7 @@ Most settings live in Magento admin, per store view: Stores > Configuration > Br
 - Replaced when set: `scriptUrl`, `apiConfig.url`, `searchInputSelector`, `redirectUrl`, `categoryFilterCodes`.
 - Deep-merged over package defaults: `options`, `apiConfig`, `translations`, `styles`. Only list the keys you change.
 - `overrideStyles` replaces the default CSS string.
+- `categoryFilterCodes`: the autocomplete API returns category facets under these keys (next to `categoryDefault`). Without a matching code, a category click does nothing. The package default holds the two codes all current store views use.
 - New widget settings inside `options`, `apiConfig`, `translations` or `styles` work without a package release. A new top-level widget attribute needs a package change.
 
 Pin the widget version per store view with `scriptUrl`. Avoid `latest`: it changes on every widget release and browsers cache it for 7 days.
@@ -243,3 +244,4 @@ Change settings in the Magento admin Configuration JSON (see above). The package
 - `buildApiConfig` - API config builder function
 - `DEFAULT_SCRIPT_URL` - Default script CDN URL
 - `DEFAULT_API_URL` - Default API endpoint URL
+- `DEFAULT_CATEGORY_FILTER_CODES` - Default category filter codes

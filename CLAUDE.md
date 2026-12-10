@@ -54,5 +54,5 @@ const LOCALE_MAP = {
 - The component is SSR-safe (`isServer` check prevents DOM access during server rendering)
 - Search input selector defaults to `input[name="search_query"]`
 - Click handling supports facet, category, and product result types
-- Category click navigation needs `categoryFilterCodes` (usually set in admin JSON). Without it, category clicks do nothing
+- Category click navigation needs `categoryFilterCodes`: facet keys the autocomplete API returns next to `categoryDefault`. Default in `src/config/categoryFilterCodes.js`, admin JSON can override. Without a match, category clicks do nothing
 - Widget version = `scriptUrl`; the package default is pinned in `src/config/apiConfig.js`, admin JSON can override it per store view
