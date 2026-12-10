@@ -50,6 +50,14 @@ Most settings live in Magento admin, per store view: Stores > Configuration > Br
 - `categoryFilterCodes`: the autocomplete API returns category facets under these keys (next to `categoryDefault`). Without a matching code, a category click does nothing. The package default holds the two codes all current store views use.
 - New widget settings inside `options`, `apiConfig`, `translations` or `styles` work without a package release. A new top-level widget attribute needs a package change.
 
+The package default widget is v6.8.0 (`DEFAULT_SCRIPT_URL`). Store views without `scriptUrl` in admin JSON switch to it when the PWA updates the package. Before that, add the v6.3.1+ selectors to their own `overrideStyles` (admin JSON wins over the package CSS). As written inside the JSON string:
+
+```
+.truncate.text-responsiveGlobalSize.group-hover\\:text-cardText { font-size: 16px !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; } .ml-auto.text-sm.text-gray-400 { font-size: 14px !important; }
+```
+
+The widget has built-in Lithuanian and Latvian texts for its new notices, but no Russian. Add `slowSearchTitle`, `slowSearchText`, `noExactMatchesTitle`, `noExactMatchesText` and `emptyStateTitle` to `translations` for Russian store views.
+
 Pin the widget version per store view with `scriptUrl`. Avoid `latest`: it changes on every widget release and browsers cache it for 7 days.
 
 ```json
