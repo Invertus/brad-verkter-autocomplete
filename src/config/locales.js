@@ -20,6 +20,7 @@ const DEFAULT_TRANSLATIONS = {
 const LOCALE_MAP = {
     lt_store: { locale: 'lt-LT', translations: DEFAULT_TRANSLATIONS },
     lv_store: { locale: 'lv-LV', translations: DEFAULT_TRANSLATIONS },
+    lv_ru:    { locale: 'ru-RU', translations: DEFAULT_TRANSLATIONS },
     ee_store: { locale: 'et-EE', translations: DEFAULT_TRANSLATIONS },
     fi_store: { locale: 'fi-FI', translations: DEFAULT_TRANSLATIONS },
     dk_store: { locale: 'da-DK', translations: DEFAULT_TRANSLATIONS },

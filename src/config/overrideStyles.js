@@ -40,6 +40,19 @@ const overrideStyles =  `
         /* Count numbers */
         .text-md.ml-auto.text-gray-400 {
           font-size: 14px !important;
+        }
+
+        /* Widget v6.3.1+ brand/category item text */
+        .truncate.text-responsiveGlobalSize.group-hover\\:text-cardText {
+          font-size: 16px !important;
+          overflow: visible !important;
+          white-space: normal !important;
+          text-overflow: clip !important;
+        }
+
+        /* Widget v6.3.1+ count numbers */
+        .ml-auto.text-sm.text-gray-400 {
+          font-size: 14px !important;
 }`;
 
 export default overrideStyles;
