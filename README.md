@@ -32,33 +32,56 @@ function SearchBar() {
 | `publicKey` | `string` | Yes | - | BradSearch API token |
 | `showTaxes` | `boolean` | Yes | - | Whether to display prices with taxes |
 | `storeCode` | `string` | Yes | - | Store code for locale resolution (e.g. `lt_store`) |
-| `apiUrl` | `string` | No | `https://api.bradsearch.com/api/v1/verkter-lt/query` | BradSearch API endpoint URL |
-| `categoryFilterCodes` | `string[]` | Yes | - | Filter codes used for category click navigation |
-| `scriptUrl` | `string` | No | CDN latest | BradSearch autocomplete script URL |
+| `apiUrl` | `string` | No | `https://api.bradsearch.com/api/v2/query` | BradSearch API endpoint URL |
+| `categoryFilterCodes` | `string[]` | No | `[]` | Filter codes used for category click navigation |
+| `scriptUrl` | `string` | No | `DEFAULT_SCRIPT_URL` (pinned widget version) | BradSearch autocomplete script URL |
 | `searchInputSelector` | `string` | No | `input[name="search_query"]` | CSS selector for the search input |
 | `redirectUrl` | `string` | No | `/search.html?query=bradsearch-placeholder` | Search results page URL template |
 | `onSearchResultClick` | `function` | No | Built-in handler | Custom handler for search result clicks |
+| `adminConfig` | `object` | No | `null` | Parsed Magento admin "Configuration JSON". Wins over the props above and package defaults |
+
+## Magento admin configuration
+
+Most settings live in Magento admin, per store view: Stores > Configuration > BradSearch > Autocomplete Settings > Configuration JSON. The PWA reads it from `storeConfig.bradsearch_autocomplete_config` and passes it as `adminConfig`. No package release is needed to change them.
+
+- Replaced when set: `scriptUrl`, `apiConfig.url`, `searchInputSelector`, `redirectUrl`, `categoryFilterCodes`.
+- Deep-merged over package defaults: `options`, `apiConfig`, `translations`, `styles`. Only list the keys you change.
+- `overrideStyles` replaces the default CSS string.
+- New widget settings inside `options`, `apiConfig`, `translations` or `styles` work without a package release. A new top-level widget attribute needs a package change.
+
+Pin the widget version per store view with `scriptUrl`. Avoid `latest`: it changes on every widget release and browsers cache it for 7 days.
+
+```json
+{"scriptUrl": "https://cdn.js.bradsearch.com/bradsearch-scripts/v6.8.0/bradautocomplete.umd.js"}
+```
 
 ## Magento PWA Studio Integration
 
 ```jsx
 // 1. In venia-ui/lib/components/SearchBar create new file, e.g bradSearchAutocomplete.js
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { shape, string } from 'prop-types';
 import { useAppContext } from '@magento/peregrine/lib/context/app';
 import { BradSearchAutocomplete as BradSearchAutocompleteBase } from '@bradsearch/brad-verkter-autocomplete';
-
-// hardcoded codes used for backwards category filter compatability
-const CATEGORY_FILTER_CODES = ['f71a39ed758a2aba322bd3a9212e01', 'b6f2c76b997fff72c8a41e1531e5ab'];
 
 const BradSearchAutocomplete = ({ storeConfig }) => {
     const [{ pricesWithTax }] = useAppContext();
 
     const {
         bradsearch_autocomplete_public_key: publicKey,
+        bradsearch_autocomplete_config: configJson,
         store_code: storeCode
     } = storeConfig || {};
+
+    const adminConfig = useMemo(() => {
+        if (!configJson) return null;
+        try {
+            return JSON.parse(configJson);
+        } catch (e) {
+            return null;
+        }
+    }, [configJson]);
 
     if (!publicKey) return null;
 
@@ -67,7 +90,7 @@ const BradSearchAutocomplete = ({ storeConfig }) => {
             publicKey={publicKey}
             showTaxes={pricesWithTax}
             storeCode={storeCode}
-            categoryFilterCodes={CATEGORY_FILTER_CODES}
+            adminConfig={adminConfig}
         />
     );
 };
@@ -75,6 +98,7 @@ const BradSearchAutocomplete = ({ storeConfig }) => {
 BradSearchAutocomplete.propTypes = {
     storeConfig: shape({
         bradsearch_autocomplete_public_key: string,
+        bradsearch_autocomplete_config: string,
         store_code: string
     })
 };
@@ -184,11 +208,13 @@ SearchBar.propTypes = {
 
 bradsearch_autocomplete_enabled
 bradsearch_autocomplete_public_key
+bradsearch_autocomplete_config
 
 // 4. packages/peregrine/lib/store/reducers/app.js - add default values (for local development can keep it disabled)
 
 bradsearch_autocomplete_enabled: true
 bradsearch_autocomplete_public_key: ''
+bradsearch_autocomplete_config: ''
 
 ```
 
@@ -206,7 +232,7 @@ const LOCALE_MAP = {
 
 ## Customization
 
-The package exports `styles` and `overrideStyles` for reference. To customize, pass your own `scriptUrl` or fork the config files.
+Change settings in the Magento admin Configuration JSON (see above). The package exports `styles` and `overrideStyles` for reference.
 
 ## Exports
 

@@ -17,7 +17,7 @@ The component dynamically loads the BradSearch web component script and injects 
 - `src/config/styles.js` / `overrideStyles.js` - Theme tokens and CSS overrides
 
 **Data flow:**
-1. Component receives props (publicKey, storeCode, apiUrl, etc.)
+1. Component receives props (publicKey, storeCode, showTaxes) and `adminConfig` (the parsed Magento admin "Configuration JSON"). `adminConfig` wins over props and package defaults
 2. `useScriptLoader` hook loads the BradSearch script from CDN
 3. `buildAttributes` utility converts config objects to HTML attributes
 4. Web component is injected into the DOM
@@ -54,4 +54,5 @@ const LOCALE_MAP = {
 - The component is SSR-safe (`isServer` check prevents DOM access during server rendering)
 - Search input selector defaults to `input[name="search_query"]`
 - Click handling supports facet, category, and product result types
-- `categoryFilterCodes` prop is required for category click navigation to work
+- Category click navigation needs `categoryFilterCodes` (usually set in admin JSON). Without it, category clicks do nothing
+- Widget version = `scriptUrl`; the package default is pinned in `src/config/apiConfig.js`, admin JSON can override it per store view
