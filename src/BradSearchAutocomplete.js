@@ -3,10 +3,12 @@ import useScriptLoader from './hooks/useScriptLoader';
 import buildAttributes from './utils/buildAttributes';
 import deepMerge from './utils/deepMerge';
 import buildSearchResultUrl from './utils/buildSearchResultUrl';
+import findCategoryFilterCode from './utils/findCategoryFilterCode';
 import { buildApiConfig, DEFAULT_SCRIPT_URL, DEFAULT_API_URL } from './config/apiConfig';
 import defaultStyles from './config/styles';
 import defaultOverrideStyles from './config/overrideStyles';
 import LOCALE_MAP from './config/locales';
+import DEFAULT_CATEGORY_FILTER_CODES from './config/categoryFilterCodes';
 
 const isServer = !globalThis.document;
 
@@ -14,7 +16,7 @@ const BradSearchAutocomplete = ({
     publicKey,
     showTaxes,
     storeCode,
-    categoryFilterCodes,
+    categoryFilterCodes = DEFAULT_CATEGORY_FILTER_CODES,
     apiUrl = DEFAULT_API_URL,
     scriptUrl = DEFAULT_SCRIPT_URL,
     searchInputSelector = 'input[name="search_query"]',
@@ -134,11 +136,7 @@ const BradSearchAutocomplete = ({
             if (section === 'facet') {
                 window.location.href = buildSearchResultUrl(effectiveRedirectUrl, currentHref, query, 'manufacturer', item.value);
             } else if (section === 'category') {
-                const foundCode = effectiveCategoryFilterCodes.find(function(code) {
-                    return filters[code] && filters[code].some(function(filterItem) {
-                        return filterItem.value === item.value;
-                    });
-                });
+                const foundCode = findCategoryFilterCode(effectiveCategoryFilterCodes, filters, item.value);
 
                 if (foundCode) {
                     window.location.href = buildSearchResultUrl(effectiveRedirectUrl, currentHref, query, foundCode, item.value);
